@@ -40,10 +40,11 @@ All numbers come from the CSV tables in `output/tables/`, written by the scripts
 
 ## Documents
 
-The final report, slides and speaker script are in `docs/` of the GitHub repository (the same files
-as the course submission):
+The final report, slides and speaker script are in `docs/` of the GitHub repository. The report was
+updated after the proposal feedback; the slides and speaker script are the versions presented in class:
 
 - [Report (PDF)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.pdf)
+- [Report (Word, editable)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.docx): updated after the proposal feedback with Section 4.6 (simulated wards), Table A3 and Figure A9
 - [Slides (PDF)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Slides.pdf)
 - [Speaker script (PDF)](docs/Speaker_Script.pdf)
 
@@ -103,7 +104,7 @@ Tables are written to `output/tables/` (T*.csv) and figures to `output/figures/`
 drawn at the size they are printed in the report so that the smallest text is at least 9 pt).
 Report figures: Figure 1 = F1 + F12, Figure 2 = F6, Figure 3 = F13, Figure 4 = F9, Figure 5 = F15,
 Table 1 = T10. Appendix: A1 = F2, A2 = F5, A3 = F3, A4 = F7, A5 = F8, A6 = F14, A7 = F10, A8 = F11,
-Table A1 = T0.
+A9 = F16, Table A1 = T0, Table A3 = T22.
 
 ## Model, as specified in the proposal
 
