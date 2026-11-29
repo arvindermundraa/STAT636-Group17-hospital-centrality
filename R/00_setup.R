@@ -4,7 +4,8 @@
 
 needed <- c("igraph", "data.table", "ggplot2", "patchwork", "mclust", "ragg", "systemfonts")
 missing_pkgs <- needed[!needed %in% rownames(installed.packages())]
-if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
+# A CRAN mirror is set explicitly so that this also works from Rscript (non-interactive)
+if (length(missing_pkgs) > 0) install.packages(missing_pkgs, repos = "https://cloud.r-project.org")
 
 suppressPackageStartupMessages({
   library(igraph)

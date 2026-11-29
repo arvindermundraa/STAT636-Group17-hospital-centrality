@@ -1,5 +1,6 @@
 # run_all.R
-# Runs the whole analysis in order (about 5 minutes on a laptop).
+# Runs the whole analysis in order (about 25 minutes on a laptop; 11_synthetic_networks.R
+# takes most of it and uses several cores on macOS/Linux).
 # Open STAT636_Group17.Rproj in RStudio first so paths start at the project root.
 
 scripts <- c(
@@ -12,7 +13,8 @@ scripts <- c(
   "R/07_incomplete_data.R",    # 20% / 40% hidden contacts
   "R/08_communities.R",        # spectral communities, ARI, cross-community contact
   "R/09_robustness.R",         # 4 extra replicate seeds, outbreak cutoffs, rewiring extension
-  "R/10_slide_figures.R"       # presentation versions of the main figures (from saved tables)
+  "R/10_slide_figures.R",      # presentation versions of the main figures (from saved tables)
+  "R/11_synthetic_networks.R"  # simulated wards of 75, 300 and 1,200 people (is n = 75 enough?)
 )
 for (s in scripts) {
   message("\n==== ", s, " ====")

@@ -27,13 +27,24 @@ All numbers come from the CSV tables in `output/tables/`, written by the scripts
   conditions with k ≥ 3.
 - Spectral clustering finds 3 mixed-role communities (adjusted Rand index with roles 0.17–0.22). In
   degree-preserving rewired networks, outbreaks are much larger and degree is best or tied.
+- **Is 75 people enough?** (added after the proposal feedback) In simulated wards of 75, 300 and
+  1,200 people generated from a model fitted to this ward (`R/11_synthetic_networks.R`), the
+  centrality rules still beat random isolation (35–36 of 36 comparisons with k ≥ 3 at each size;
+  70–72 of 72 with hidden contacts),
+  hiding 20–40% of contacts still changes attack rates by only −2.4 to +4.3 points, degree still
+  beats eigenvector and harmonic at the largest budget, and spectral communities still match roles
+  poorly (ARI 0.16–0.23), so these conclusions do not depend on the small network. The small-budget
+  advantage of eigenvector and harmonic over degree does **not** appear in any simulated ward, even
+  at n = 75; only betweenness matches or beats degree there. That advantage is therefore specific to
+  this ward's contact pattern, not something more data would confirm in general.
 
 ## Documents
 
-The final report, slides and speaker script are in `docs/` of the GitHub repository (the same files
-as the course submission):
+The final report, slides and speaker script are in `docs/` of the GitHub repository. The report was
+updated after the proposal feedback; the slides and speaker script are the versions presented in class:
 
 - [Report (PDF)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.pdf)
+- [Report (Word, editable)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.docx): updated after the proposal feedback with Section 4.6 (simulated wards), Table A3 and Figure A9
 - [Slides (PDF)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Slides.pdf)
 - [Speaker script (PDF)](docs/Speaker_Script.pdf)
 
@@ -42,7 +53,8 @@ as the course submission):
 1. Unzip the folder and double-click `STAT636_Group17.Rproj` to open it in RStudio. Scripts use paths
    relative to the project root.
 2. Open `run_all.R` and click **Source**, or from a terminal in the project root run
-   `Rscript run_all.R`. The full analysis takes about 5 minutes on a laptop (R 4.5.2).
+   `Rscript run_all.R`. Scripts 01–10 take about 5 minutes on a laptop (R 4.5.2);
+   `11_synthetic_networks.R` adds about 35 minutes on 8 cores (it runs in parallel on macOS/Linux).
 3. Missing packages (igraph, data.table, ggplot2, patchwork, mclust, ragg, systemfonts) are installed
    on the first run. The versions used for the report are listed in `package_versions.txt`, and each run
    records its own in `output/results/session_info.txt`.
@@ -86,12 +98,13 @@ Commons Attribution-NonCommercial-ShareAlike 3.0 licence.
 | `R/08_communities.R` | Normalized-Laplacian spectral clustering, eigengap, ARI vs roles, cross-community contact | T14 ARI, T15 community x role, T16 node communities, T17 cross-community share of selected people; F11, F12 |
 | `R/09_robustness.R` | 4 extra independent seeds (pooled 15,000 runs), major-outbreak cutoffs 10/15/20, degree-preserving rewiring extension | T18 pooled means, T19 pooled differences from degree, T20 cutoffs, T21 rewiring comparison, T21b rewiring diagnostics; F13, F14, F15 |
 | `R/10_slide_figures.R` | Presentation versions of the main figures, redrawn from the saved tables with slide-size fonts (no new simulation) | `output/figures/slides/S1`–`S7` |
+| `R/11_synthetic_networks.R` | Is n = 75 enough? Fits a beta-model with role-pair effects (edges) and a log-linear model (contact hours) to the ward, simulates 20 wards each of 75, 300 and 1,200 people with the same contacts per person and role mixing, and repeats the main comparison (budgets scaled to the same share of people), the incomplete-data experiment and spectral clustering | T22 model check, T23 attack rates, T24 paired differences from degree and random, T25 incomplete data, T26 communities; F16 vs degree by size, F17 attack rates, F18 ARI by size |
 
 Tables are written to `output/tables/` (T*.csv) and figures to `output/figures/` (F*.png, 300 dpi,
 drawn at the size they are printed in the report so that the smallest text is at least 9 pt).
 Report figures: Figure 1 = F1 + F12, Figure 2 = F6, Figure 3 = F13, Figure 4 = F9, Figure 5 = F15,
 Table 1 = T10. Appendix: A1 = F2, A2 = F5, A3 = F3, A4 = F7, A5 = F8, A6 = F14, A7 = F10, A8 = F11,
-Table A1 = T0.
+A9 = F16, Table A1 = T0, Table A3 = T22.
 
 ## Model, as specified in the proposal
 
@@ -120,6 +133,11 @@ Table A1 = T0.
   25%, 50% and 75% in the no-isolation pilot.
 - Done as the optional extension: degree-preserving rewiring, with the observed weights permuted at
   random over the rewired edges (medium transmission only).
+- Added after the proposal feedback ("79 nodes could potentially be not enough"): the analysis in
+  simulated networks of 75, 300 and 1,200 people (`11_synthetic_networks.R`). The simulated wards keep
+  each person's expected contacts, contact hours and role mixing, but clustering falls as they grow
+  (transitivity 0.56, 0.14 and 0.04 against 0.59 observed), because people of the same types mix at
+  random in a larger ward.
 - Not done (extensions in the proposal): adaptive rankings and other missing-data mechanisms.
 
 ## Team and work division
