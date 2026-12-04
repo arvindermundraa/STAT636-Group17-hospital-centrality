@@ -23,8 +23,8 @@ All numbers come from the CSV tables in `output/tables/`, written by the scripts
   with 61 brief contacts. With 10 slots, degree has the lowest attack rate, and harmonic is 2.3–4.6
   points worse.
 - Hiding 20% or 40% of contacts changes who is selected (30–92% overlap with the complete-data choice)
-  but changes attack rates by only −2.8 to +3.1 points; the rules stay ahead of random in all 72
-  conditions with k ≥ 3.
+  but changes attack rates by only −2.8 to +3.1 points (23 of the 96 changes are detectable); the
+  rules stay ahead of random in all 72 conditions with k ≥ 3.
 - Spectral clustering finds 3 mixed-role communities (adjusted Rand index with roles 0.17–0.22). In
   degree-preserving rewired networks, outbreaks are much larger and degree is best or tied.
 - **Is 75 people enough?** (added after the proposal feedback) In simulated wards of 75, 300 and
@@ -44,7 +44,7 @@ The final report, slides and speaker script are in `docs/` of the GitHub reposit
 updated after the proposal feedback; the slides and speaker script are the versions presented in class:
 
 - [Report (PDF)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.pdf)
-- [Report (Word, editable)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.docx): updated after the proposal feedback with Section 4.6 (simulated wards), Table A3 and Figure A9
+- [Report (Word, editable)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Report.docx): the final version, with Section 4.6 on the simulated wards (the response to the proposal feedback)
 - [Slides (PDF)](docs/17%20-%20Centrality-Based%20Epidemic%20Control%20in%20a%20Hospital%20Ward%20Contact%20Network%20-%20Slides.pdf)
 - [Speaker script (PDF)](docs/Speaker_Script.pdf)
 
@@ -100,11 +100,9 @@ Commons Attribution-NonCommercial-ShareAlike 3.0 licence.
 | `R/10_slide_figures.R` | Presentation versions of the main figures, redrawn from the saved tables with slide-size fonts (no new simulation) | `output/figures/slides/S1`–`S7` |
 | `R/11_synthetic_networks.R` | Is n = 75 enough? Fits a beta-model with role-pair effects (edges) and a log-linear model (contact hours) to the ward, simulates 20 wards each of 75, 300 and 1,200 people with the same contacts per person and role mixing, and repeats the main comparison (budgets scaled to the same share of people), the incomplete-data experiment and spectral clustering | T22 model check, T23 attack rates, T24 paired differences from degree and random, T25 incomplete data, T26 communities; F16 vs degree by size, F17 attack rates, F18 ARI by size |
 
-Tables are written to `output/tables/` (T*.csv) and figures to `output/figures/` (F*.png, 300 dpi,
-drawn at the size they are printed in the report so that the smallest text is at least 9 pt).
-Report figures: Figure 1 = F1 + F12, Figure 2 = F6, Figure 3 = F13, Figure 4 = F9, Figure 5 = F15,
-Table 1 = T10. Appendix: A1 = F2, A2 = F5, A3 = F3, A4 = F7, A5 = F8, A6 = F14, A7 = F10, A8 = F11,
-A9 = F16, Table A1 = T0, Table A3 = T22.
+Tables are written to `output/tables/` (T*.csv) and figures to `output/figures/` (F*.png, 300 dpi).
+Report figures: Figure 1 = F1 + F12, Figure 2 = F6, Figure 3 = F13, Figure 4 = F9, Figure 5 = F16,
+Table 1 = T10.
 
 ## Model, as specified in the proposal
 
@@ -136,7 +134,7 @@ A9 = F16, Table A1 = T0, Table A3 = T22.
 - Added after the proposal feedback ("79 nodes could potentially be not enough"): the analysis in
   simulated networks of 75, 300 and 1,200 people (`11_synthetic_networks.R`). The simulated wards keep
   each person's expected contacts, contact hours and role mixing, but clustering falls as they grow
-  (transitivity 0.56, 0.14 and 0.04 against 0.59 observed), because people of the same types mix at
+  (transitivity 0.57, 0.14 and 0.04 against 0.59 observed), because people of the same types mix at
   random in a larger ward.
 - Not done (extensions in the proposal): adaptive rankings and other missing-data mechanisms.
 
@@ -146,7 +144,7 @@ A9 = F16, Table A1 = T0, Table A3 = T22.
 |---|---|---|---|---|
 | Arvinder Singh Mundra | Framing, data, network construction, integration | 00–02, 10, `run_all.R` | §1, §2, §5 | 1–3, close of 10 |
 | Hasini Kavuru | Centrality measures, SIR simulator, choice of λ, main experiment | 03–06, `functions.R` | §3, §4.1–4.2 | 4–6, open questions on 10 |
-| Satvika Reddy Akati | Isolation capacity, incomplete data, communities, robustness, rewiring | 07–09 | §4.3–4.5, Appendix | 7–9 |
+| Satvika Reddy Akati | Isolation capacity, incomplete data, communities, robustness, rewiring, simulated wards | 07–09, 11 | §4.3–4.6 | 7–9 |
 
 ## Licence
 
