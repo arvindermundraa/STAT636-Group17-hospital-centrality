@@ -2,6 +2,11 @@
 # Packages, folders, and the fixed settings used by every script.
 # Run scripts from the project root (open STAT636_Group17.Rproj in RStudio).
 
+# macOS only: R may use Apple's Accelerate BLAS, whose threads do not survive the fork made by
+# mclapply() in 11_synthetic_networks.R (eigen() then segfaults in the workers). One BLAS thread
+# avoids this. It has to be set before the first matrix computation.
+Sys.setenv(VECLIB_MAXIMUM_THREADS = "1")
+
 needed <- c("igraph", "data.table", "ggplot2", "patchwork", "mclust", "ragg", "systemfonts")
 missing_pkgs <- needed[!needed %in% rownames(installed.packages())]
 # A CRAN mirror is set explicitly so that this also works from Rscript (non-interactive)
